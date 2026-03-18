@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Feedback Form</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="validate.js" defer></script>
+</head>
+<body>
+    <div class="background-decoration">
+        <div class="computer-icon computer-1">💻</div>
+        <div class="computer-icon computer-2">🖥️</div>
+        <div class="computer-icon computer-3">📱</div>
+    </div>
+    
+    <div class="container">
+        <h1>University Feedback Form</h1>
+        <form id="feedbackForm" action="submit_feedback.php" method="post">
+            
+            <!-- Personal Information -->
+            <div class="form-group">
+                <label for="name">Full Name <span class="required">*</span></label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="student_id">Student ID</label>
+                <input type="text" id="student_id" name="student_id">
+            </div>
+
+            <!-- Course Selection -->
+            <div class="form-group">
+                <label for="course">Course/Program <span class="required">*</span></label>
+                <select id="course" name="course" required onchange="updateSections()">
+                    <option value="">-- Select Course --</option>
+                    <option value="AIML">AIML (Artificial Intelligence & Machine Learning)</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="Core">Core</option>
+                </select>
+            </div>
+
+            <!-- Section Selection -->
+            <div class="form-group" id="sectionGroup">
+                <label for="section">Section</label>
+                <select id="section" name="section">
+                    <option value="">-- Select Section --</option>
+                </select>
+                <p id="notApplicableMsg" class="not-applicable" style="display: none;">Section not applicable for Core courses this year</p>
+            </div>
+
+            <!-- Rating Section -->
+            <div class="form-group">
+                <label>How satisfied are you with the teaching quality? <span class="required">*</span></label>
+                <div class="slider-container">
+                    <input type="range" id="teaching_quality" name="teaching_quality" min="1" max="5" value="3" step="1" class="slider" required>
+                    <div class="slider-labels">
+                        <span data-value="1">Worst</span>
+                        <span data-value="2">Poor</span>
+                        <span data-value="3">Average</span>
+                        <span data-value="4">Good</span>
+                        <span data-value="5">Excellent</span>
+                    </div>
+                </div>
+                <input type="hidden" id="quality_label" name="quality_label" value="Average">
+            </div>
+
+            <!-- Additional Comments -->
+            <div class="form-group">
+                <label for="comments">Your suggestions for improvement</label>
+                <p class="comment-hint">We value your input! Please share specific suggestions on how we can enhance teaching methods, course content, or learning resources to better support your academic journey.</p>
+                <textarea id="comments" name="comments" rows="4" placeholder="Examples: More practical examples, interactive sessions, additional resources on..."></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="submit-btn">Submit Feedback</button>
+        </form>
+    </div>
+
+    <script>
+        function updateSections() {
+            const course = document.getElementById('course').value;
+            const sectionGroup = document.getElementById('sectionGroup');
+            const sectionSelect = document.getElementById('section');
+            const notApplicableMsg = document.getElementById('notApplicableMsg');
+            
+            // Clear existing options
+            sectionSelect.innerHTML = '<option value="">-- Select Section --</option>';
+            notApplicableMsg.style.display = 'none';
+            
+            if (course === 'AIML') {
+                sectionGroup.style.display = 'block';
+                sectionSelect.style.display = 'block';
+                // Add AIML sections A-I
+                for (let i = 0; i < 9; i++) {
+                    const section = String.fromCharCode(65 + i); // A-I
+                    sectionSelect.innerHTML += `<option value="${section}">Section ${section}</option>`;
+                }
+            } else if (course === 'Data Science') {
+                sectionGroup.style.display = 'block';
+                sectionSelect.style.display = 'block';
+                // Add Data Science sections A-F
+                for (let i = 0; i < 6; i++) {
+                    const section = String.fromCharCode(65 + i); // A-F
+                    sectionSelect.innerHTML += `<option value="${section}">Section ${section}</option>`;
+                }
+            } else if (course === 'Core') {
+                sectionGroup.style.display = 'block';
+                sectionSelect.style.display = 'none';
+                notApplicableMsg.style.display = 'block';
+            } else {
+                sectionGroup.style.display = 'none';
+            }
+        }
+        
+        // Initialize sections on page load
+        document.addEventListener('DOMContentLoaded', updateSections);
+    </script>
+</body>
+</html>

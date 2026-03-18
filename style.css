@@ -1,0 +1,312 @@
+/* General Styling */
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    line-height: 1.6;
+    color: #334155;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Background Decoration */
+.background-decoration {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.computer-icon {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.1;
+    animation: float 6s ease-in-out infinite;
+}
+
+.computer-1 {
+    top: 15%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.computer-2 {
+    top: 65%;
+    right: 15%;
+    animation-delay: 1s;
+    font-size: 3rem;
+}
+
+.computer-3 {
+    bottom: 20%;
+    left: 20%;
+    animation-delay: 2s;
+    font-size: 1.5rem;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+}
+
+/* Container Styling */
+.container {
+    max-width: 640px;
+    margin: 40px auto;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    z-index: 1;
+}
+
+/* Header Styling */
+h1 {
+    color: #1e293b;
+    background-image: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Form Group Styling */
+.form-group {
+    margin-bottom: 24px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #475569;
+    font-size: 15px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    background-color: rgba(248, 250, 252, 0.8);
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
+    background-color: #ffffff;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Slider Container */
+.slider-container {
+    position: relative;
+    margin: 40px 0;
+    width: 100%;
+}
+
+.slider {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #e2e8f0 0%, #cbd5e1 100%);
+    outline: none;
+    margin: 15px 0;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+    cursor: pointer;
+    border: 2px solid white;
+}
+
+.slider::-moz-range-thumb {
+    -moz-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+    cursor: pointer;
+    border: 2px solid white;
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    position: relative;
+    margin-top: 10px;
+}
+
+.slider-labels span {
+    position: absolute;
+    transform: translateX(-50%);
+    font-size: 14px;
+    color: #64748b;
+    white-space: nowrap;
+}
+
+.slider-labels span:nth-child(1) { left: 0%; transform: translateX(0); }
+.slider-labels span:nth-child(2) { left: 25%; transform: translateX(-50%); }
+.slider-labels span:nth-child(3) { left: 50%; transform: translateX(-50%); }
+.slider-labels span:nth-child(4) { left: 75%; transform: translateX(-50%); }
+.slider-labels span:nth-child(5) { left: 100%; transform: translateX(-100%); }
+
+/* Not Applicable Message */
+.not-applicable {
+    color: #64748b;
+    font-style: italic;
+    margin-top: 12px;
+    padding: 14px;
+    background: rgba(241, 245, 249, 0.6);
+    border-radius: 10px;
+    border-left: 4px solid #94a3b8;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Comment Hint */
+.comment-hint {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 14px;
+    line-height: 1.5;
+    padding: 8px;
+    background: rgba(241, 245, 249, 0.6);
+    border-radius: 8px;
+}
+
+/* Required Field Indicator */
+.required {
+    color: #ef4444;
+}
+
+/* Submit Button Styling */
+.submit-btn {
+    background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+    color: white;
+    border: none;
+    padding: 16px 24px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-top: 24px;
+    box-shadow: 0 4px 6px rgba(59, 130, 246, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(59, 130, 246, 0.3);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+.submit-btn::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        to bottom right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.1) 45%,
+        rgba(255, 255, 255, 0.15) 50%,
+        rgba(255, 255, 255, 0.1) 55%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: rotate(30deg);
+    transition: all 0.3s ease;
+}
+
+.submit-btn:hover::after {
+    left: 100%;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 30px;
+        margin: 20px;
+        border-radius: 12px;
+    }
+    
+    h1 {
+        font-size: 24px;
+    }
+    
+    .computer-icon {
+        font-size: 1.5rem;
+    }
+    
+    .computer-2 {
+        font-size: 2rem;
+    }
+    
+    .computer-3 {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 24px 16px;
+    }
+    
+    h1 {
+        font-size: 22px;
+    }
+    
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group select,
+    .form-group textarea {
+        padding: 12px 14px;
+    }
+}
